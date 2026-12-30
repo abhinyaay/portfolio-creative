@@ -2,6 +2,7 @@ import { Suspense, lazy, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile } from "../data/content";
+import RobotBubble from "./RobotBubble";
 
 // the Spline runtime only loads once the app shell is already interactive
 const SplineCharacter = lazy(() => import("./SplineCharacter"));
@@ -10,6 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero({ ready }) {
   const root = useRef(null);
+  const stage = useRef(null);
 
   /* ── intro, once the preloader is done ── */
   useLayoutEffect(() => {
@@ -90,10 +92,11 @@ export default function Hero({ ready }) {
     <section className="hero" id="top" ref={root}>
       {/* character front and centre, like the reference */}
       <div className="stage">
-        <div className="stage__inner">
+        <div className="stage__inner" ref={stage}>
           <Suspense fallback={null}>
             <SplineCharacter />
           </Suspense>
+          <RobotBubble stage={stage} />
         </div>
       </div>
 

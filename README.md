@@ -59,6 +59,6 @@ Falls back to the native cursor on touch and under `prefers-reduced-motion`.
 Static Vite output — push to GitHub and import into Vercel. Vercel detects
 Vite automatically; no config needed.
 
-## Still outstanding
+## Resume
 
-- `public/resume.pdf` — drop a PDF here and the Resume button starts working
+The Resume button opens `public/resume.pdf`. Replace that file to update it.

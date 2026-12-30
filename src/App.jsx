@@ -8,6 +8,7 @@ import Cursor from "./components/Cursor";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import WhatIDo from "./components/WhatIDo";
+import Experience from "./components/Experience";
 import Timeline from "./components/Timeline";
 import Work from "./components/Work";
 import TechStack from "./components/TechStack";
@@ -42,6 +43,7 @@ export default function App() {
       <main>
         <Hero ready={ready} />
         <WhatIDo />
+        <Experience />
         <Timeline />
         <Work />
         <TechStack />

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { timeline, education } from "../data/content";
+import { timeline, education, honours } from "../data/content";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,6 +51,15 @@ export default function Timeline() {
         ease: "expo.out",
         scrollTrigger: { trigger: ".edu", start: "top 85%" },
       });
+
+      gsap.to(".honour", {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        stagger: 0.06,
+        ease: "expo.out",
+        scrollTrigger: { trigger: ".honours", start: "top 85%" },
+      });
     }, root);
 
     return () => ctx.revert();
@@ -58,11 +67,11 @@ export default function Timeline() {
 
   return (
     <section className="section shell" ref={root}>
-      <p className="eyebrow">Career</p>
+      <p className="eyebrow">Journey</p>
       <h2 className="section-title">
-        My career &amp;
+        How I got
         <br />
-        <em>experience</em>
+        <em>here.</em>
       </h2>
 
       <div className="tl">
@@ -94,6 +103,18 @@ export default function Timeline() {
             </article>
           ))}
         </div>
+      </div>
+
+      <div className="edu">
+        <p className="eyebrow edu__eyebrow">Honours &amp; leadership</p>
+        <ul className="honours">
+          {honours.map((h) => (
+            <li className="honour r-up" key={h.title}>
+              <h3>{h.title}</h3>
+              <p>{h.note}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

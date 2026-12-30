@@ -57,7 +57,8 @@ export default function SplineCharacter() {
     // so returning to the very top counts as "leaving back" — onToggle would
     // disable pointer events (and the head-tracking with them) at the top.
     const setLive = (live) => {
-      if (wrap.current) wrap.current.style.pointerEvents = live ? "auto" : "none";
+      const stage = wrap.current?.parentElement;
+      if (stage) stage.inert = !live; // the robot and his speech bubble
       if (live) app.requestRender?.();
     };
     const visibility = ScrollTrigger.create({

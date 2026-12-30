@@ -3,6 +3,7 @@ import { Doc, iconFor } from "./Icons";
 
 const LINKS = [
   { label: "ABOUT", href: "#about" },
+  { label: "EXPERIENCE", href: "#experience" },
   { label: "WORK", href: "#work" },
   { label: "CONTACT", href: "#contact" },
 ];

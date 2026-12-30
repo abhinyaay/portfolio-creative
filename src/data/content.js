@@ -9,7 +9,7 @@ export const profile = {
   initials: "AK",
   email: "abhinyaay@gmail.com",
   location: "Agra, India",
-  // TODO: drop your PDF at public/resume.pdf and this button starts working.
+  // The PDF behind the Resume button lives at public/resume.pdf.
   resume: "/resume.pdf",
   // The hero character — a scene published from Spline (Export → Code → React).
   // To change it: publish a new scene and paste its .splinecode URL here.
@@ -27,6 +27,79 @@ export const profile = {
   ],
 };
 
+/** What the hero robot says; each click moves to the next line. */
+export const robotLines = [
+  "Hi! Click me, I know things about Abhinay.",
+  "He's a software engineer at Socio Tech.",
+  "He has 430+ REST endpoints in production.",
+  "He wrote enough tests that I sleep at night.",
+  "Best Innovator 2023. I was not consulted.",
+  "Want the full story? Hit Resume.",
+];
+
+export const experience = [
+  {
+    role: "Software Engineer",
+    org: "Socio Tech",
+    when: "Aug 2024 — Present",
+    summary:
+      "Backend services in Java 21 with Spring Boot and Python with FastAPI, from schema design to the deploy on AWS.",
+    stats: [
+      { value: 430, suffix: "+", label: "REST endpoints" },
+      { value: 110, suffix: "", label: "PostgreSQL tables" },
+      { value: 928, suffix: "", label: "JUnit & pytest tests" },
+      { value: 65, suffix: "", label: "Terraform files" },
+    ],
+    points: [
+      {
+        title: "Secure APIs",
+        body: "RS256 JWT with short-lived access tokens and rotating refresh tokens, role-based access across 6 roles, and row-level data scoping.",
+      },
+      {
+        title: "Data that stays correct",
+        body: "106 JPA entities evolved through 20 Flyway migrations, with trigram search, optimistic versioning and row locks for safe concurrent writes.",
+      },
+      {
+        title: "Payments",
+        body: "Razorpay recurring payments with autopay mandates and UPI links, idempotent payment and refund endpoints, prorated invoicing and PDF receipts.",
+      },
+      {
+        title: "Product modules",
+        body: "Users, subscriptions, billing, resource allocation, attendance and service requests, with SLA breach flagging and 3-level automatic escalation.",
+      },
+      {
+        title: "Reliability",
+        body: "Testcontainers on real PostgreSQL and Redis, Playwright end-to-end runs, a transactional outbox with retry and backoff, and 29 guarded scheduled jobs.",
+      },
+      {
+        title: "Pipeline to production",
+        body: "GitHub Actions with static analysis, coverage gates, Trivy image scans and a full-stack smoke test before AWS ECS Fargate. 7 services run in Docker Compose behind Nginx.",
+      },
+    ],
+  },
+];
+
+export const honours = [
+  { title: "Best Innovator 2023", note: "College award, alongside Tech Leader 2022." },
+  {
+    title: "Microsoft Student Ambassador",
+    note: "Organised 10+ technical workshops on GitHub, Azure, Python and other tools.",
+  },
+  {
+    title: "Top Organizer, Kalrav Hackathon",
+    note: "Built a real-time student grievance redressal portal.",
+  },
+  {
+    title: "Founder, Far-Fetchers Student Council",
+    note: "Led 15+ campus tech and cultural events.",
+  },
+  { title: "Organizer, Kalrav Fest", note: "Ran the annual college fest for 2,000+ participants." },
+  {
+    title: "College Website Revamp",
+    note: "Modernised the UI/UX and built a no-code content dashboard for the administration.",
+  },
+];
+
 export const disciplines = [
   {
     id: "fullstack",
@@ -37,13 +110,15 @@ export const disciplines = [
       "Java",
       "Spring Boot",
       "React",
+      "ASP.NET Core",
       "Node.js",
-      ".NET",
       "REST APIs",
+      "WebSocket",
+      "WebRTC",
       "MySQL",
       "PostgreSQL",
-      "MongoDB",
-      "Tailwind",
+      "Oracle",
+      "Redis",
     ],
   },
   {
@@ -54,6 +129,9 @@ export const disciplines = [
     skills: [
       "Python",
       "LLMs",
+      "RAG",
+      "LangChain",
+      "ChromaDB",
       "Ollama",
       "NLP",
       "Scikit-learn",
@@ -71,8 +149,11 @@ export const disciplines = [
     body: "Docker images, Jenkins pipelines and AWS deploys, plus enough SQL tuning to know that the right index beats a bigger instance almost every time.",
     skills: [
       "Docker",
+      "Kubernetes",
       "Jenkins",
+      "GitHub Actions",
       "AWS",
+      "Terraform",
       "Linux",
       "Git",
       "CI/CD",
@@ -125,7 +206,7 @@ export const timeline = [
     title: "B.Tech, Computer Science",
     org: "Dr. A.P.J. Abdul Kalam Technical University",
     year: "2020",
-    body: "Four years of CSE fundamentals, finishing with a diabetic retinopathy detection model. Graduated 2024 with a 7.86.",
+    body: "Four years of CSE fundamentals at Agra College, finishing with a diabetic retinopathy detection model. Graduated 2024 with 71.1%, Division I.",
   },
 ];
 
@@ -138,11 +219,11 @@ export const education = [
     note: "Full-stack program covering Core Java & OOP, Data Structures & Algorithms, database technologies (SQL/MySQL, MongoDB) and web-based Java — Servlets, JSP, Hibernate, Spring Boot and microservices.",
   },
   {
-    school: "Dr. A.P.J. Abdul Kalam Technical University",
+    school: "Faculty of Engineering and Technology, Agra College",
     course: "Bachelor of Technology — Computer Science and Engineering",
-    place: "Grade 7.86",
+    place: "Agra · Dr. A.P.J. Abdul Kalam Technical University · 7.86 CGPA, 71.1% (Division I)",
     year: "Aug 2020 — Jul 2024",
-    note: "Four-year CSE degree. Final-year mini-project was a diabetic retinopathy detection model built on retinal scan imaging.",
+    note: "Coursework in Data Structures & Algorithms, Computer Networks, Database Management Systems and Discrete Mathematics. The mini-project was a diabetic retinopathy detection model built on retinal scan imaging.",
   },
 ];
 
@@ -152,8 +233,8 @@ export const projects = [
     name: "Orbit Learn",
     category: "Full Stack",
     blurb:
-      "A social learning platform for tech students. Spring Boot services, a React client and a .NET microservice behind a shared gateway, with real-time rooms and WebRTC calls.",
-    tools: ["Spring Boot", "React", ".NET", "MySQL", "Docker", "WebRTC", "JWT"],
+      "A social learning platform for tech students: a Spring Boot core with three ASP.NET Core microservices, real-time chat, multi-party video calls over a self-hosted TURN relay, and Gemini-powered study help and quizzes. Eight containers, deployed through Jenkins.",
+    tools: ["Spring Boot", "ASP.NET Core", "React", "MySQL", "Redis", "WebRTC", "Docker", "Jenkins"],
     repo: "https://github.com/abhinyaay/orbitlearn",
     live: null,
   },
@@ -170,10 +251,10 @@ export const projects = [
   {
     no: "03",
     name: "IntelliDocs",
-    category: "AI / NLP",
+    category: "AI / RAG",
     blurb:
-      "A document intelligence pipeline that parses regulatory PDFs and categorises them semantically using local LLMs through Ollama — no documents leaving the machine.",
-    tools: ["Python", "pypdf", "Ollama", "FastAPI", "NLP"],
+      "Upload several PDFs and ask questions in plain language. A retrieval-augmented pipeline chunks and embeds the text, finds the relevant passages in ChromaDB, and has Google Gemini answer from your documents only.",
+    tools: ["Python", "FastAPI", "LangChain", "ChromaDB", "Gemini", "React"],
     repo: "https://github.com/abhinyaay/IntelliDocs",
     live: null,
   },
@@ -230,12 +311,15 @@ export const techStack = [
   { name: "Django", icon: devicon("django", "plain") },
   { name: "FastAPI", icon: devicon("fastapi") },
   { name: "Flask", icon: devicon("flask") },
+  { name: "Material UI", icon: devicon("materialui") },
   { name: "Tailwind", icon: devicon("tailwindcss") },
   { name: "Bootstrap", icon: devicon("bootstrap") },
   { name: "MySQL", icon: devicon("mysql") },
   { name: "PostgreSQL", icon: devicon("postgresql") },
+  { name: "Oracle", icon: devicon("oracle") },
   { name: "MongoDB", icon: devicon("mongodb") },
   { name: "Redis", icon: devicon("redis") },
+  { name: "Firebase", icon: devicon("firebase") },
   { name: "Docker", icon: devicon("docker") },
   { name: "Jenkins", icon: devicon("jenkins") },
   { name: "Kubernetes", icon: devicon("kubernetes", "plain") },
