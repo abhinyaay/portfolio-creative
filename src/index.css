@@ -1166,6 +1166,134 @@ main {
   color: var(--accent);
 }
 
+.demo {
+  margin: 2rem 0 0;
+}
+
+.demo__frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--bg-3);
+}
+
+.demo__frame button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+}
+
+.demo__frame img,
+.demo__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.demo__frame img {
+  opacity: 0.72;
+  transition: opacity 0.4s var(--ease);
+}
+
+.demo__frame button:hover img,
+.demo__frame button:focus-visible img {
+  opacity: 1;
+}
+
+.demo__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--accent);
+}
+
+.demo__frame button:focus-visible,
+.copy-email:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.demo figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.demo figcaption a {
+  color: var(--accent-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* open source */
+.oss ul {
+  list-style: none;
+  margin: clamp(2.5rem, 6vh, 4rem) 0 2.5rem;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.oss li {
+  border-bottom: 1px solid var(--line);
+}
+
+.oss li a {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 0.35rem 1.5rem;
+  align-items: baseline;
+  padding: 1.3rem 0;
+  transition: color 0.3s var(--ease);
+}
+
+.oss li a:hover .oss__repo {
+  color: var(--accent-soft);
+}
+
+.oss__count {
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.oss__repo {
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
+}
+
+.oss__latest {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.copy-email {
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--glass-brd);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  font-size: 0.9rem;
+}
+
+.copy-email:hover {
+  border-color: var(--accent);
+}
+
 .work__more {
   display: flex;
   flex-wrap: wrap;
@@ -1459,6 +1587,14 @@ main {
 
   .job__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .oss li a {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .oss__latest {
+    grid-column: 2;
   }
 
   .nav__links {

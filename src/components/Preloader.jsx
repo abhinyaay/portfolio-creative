@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 /**
- * Counts 000 → 100, wipes upward, then calls onDone so the hero can play in.
+ * Counts 000 → 100, wipes upward (about a second in all), then calls onDone so the hero can play in.
  */
 export default function Preloader({ onDone }) {
   const root = useRef(null);
@@ -22,7 +22,7 @@ export default function Preloader({ onDone }) {
 
     tl.to(value, {
       n: 100,
-      duration: 2,
+      duration: 0.6,
       ease: "power2.inOut",
       onUpdate: () => {
         if (count.current) {
@@ -30,13 +30,13 @@ export default function Preloader({ onDone }) {
         }
       },
     })
-      .to(bar.current, { scaleX: 1, duration: 2, ease: "power2.inOut" }, 0)
-      .to([count.current, bar.current], { opacity: 0, duration: 0.35 }, "+=0.15")
+      .to(bar.current, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 0)
+      .to([count.current, bar.current], { opacity: 0, duration: 0.15 })
       .to(root.current, {
         yPercent: -100,
-        duration: 1,
+        duration: 0.55,
         ease: "expo.inOut",
-      })
+      }, "<0.05")
       .set(root.current, { display: "none" });
 
     return () => {

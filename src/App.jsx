@@ -11,6 +11,7 @@ import WhatIDo from "./components/WhatIDo";
 import Experience from "./components/Experience";
 import Timeline from "./components/Timeline";
 import Work from "./components/Work";
+import OpenSource from "./components/OpenSource";
 import TechStack from "./components/TechStack";
 import Footer from "./components/Footer";
 
@@ -46,6 +47,7 @@ export default function App() {
         <Experience />
         <Timeline />
         <Work />
+        <OpenSource />
         <TechStack />
         <Footer />
       </main>

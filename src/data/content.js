@@ -33,6 +33,7 @@ export const robotLines = [
   "He's a software engineer at Socio Tech.",
   "He has 430+ REST endpoints in production.",
   "He wrote enough tests that I sleep at night.",
+  "Strangers keep merging his pull requests.",
   "Best Innovator 2023. I was not consulted.",
   "Want the full story? Hit Resume.",
 ];
@@ -250,6 +251,21 @@ export const projects = [
   },
   {
     no: "03",
+    name: "OpsMesh",
+    category: "AI / Multi-agent",
+    blurb:
+      "Five specialised agents work one support email: one reads it, one looks up the records, one applies policy, one drafts, one waits for a person. Permissions are enforced by the system, so no agent can move money.",
+    tools: ["Python", "FastAPI", "WebSockets", "Pydantic", "Claude API", "Docker"],
+    repo: "https://github.com/abhinyaay/opsmesh-multi-agent",
+    live: null,
+    demo: {
+      src: "/demos/opsmesh.mp4",
+      poster: "/demos/opsmesh.webp",
+      caption: "One support email moving through five agents.",
+    },
+  },
+  {
+    no: "04",
     name: "IntelliDocs",
     category: "AI / RAG",
     blurb:
@@ -257,9 +273,60 @@ export const projects = [
     tools: ["Python", "FastAPI", "LangChain", "ChromaDB", "Gemini", "React"],
     repo: "https://github.com/abhinyaay/IntelliDocs",
     live: null,
+    demo: {
+      src: "/demos/intellidocs.mp4",
+      poster: "/demos/intellidocs.webp",
+      caption: "The follow-up version, which cites the page behind each answer.",
+      link: { label: "See its repo", url: "https://github.com/abhinyaay/intellidocs-rag" },
+    },
   },
   {
-    no: "04",
+    no: "05",
+    name: "Prospector",
+    category: "AI / Agents",
+    blurb:
+      "Reads a prospect's website with a real browser, keeps each fact with its quote and URL, then drafts outreach. It refuses to queue a draft containing a claim the research does not support.",
+    tools: ["Python", "Playwright", "Claude API", "FastAPI", "HubSpot", "Docker"],
+    repo: "https://github.com/abhinyaay/prospector-agent",
+    live: null,
+    demo: {
+      src: "/demos/prospector.mp4",
+      poster: "/demos/prospector.webp",
+      caption: "A clean run, then the same run with a made-up claim injected.",
+    },
+  },
+  {
+    no: "06",
+    name: "SiteWise",
+    category: "AI / Chatbot",
+    blurb:
+      "A support chatbot trained on a company's own site and docs. It answers from that content, and hands over to a human when the source does not cover the question.",
+    tools: ["Next.js", "TypeScript", "Claude API", "pgvector", "Postgres", "Docker"],
+    repo: "https://github.com/abhinyaay/sitewise-chatbot",
+    live: null,
+    demo: {
+      src: "/demos/sitewise.mp4",
+      poster: "/demos/sitewise.webp",
+      caption: "Two answers from the site, then an honest handoff.",
+    },
+  },
+  {
+    no: "07",
+    name: "n8n Automation Hub",
+    category: "Automation",
+    blurb:
+      "One workflow moving records between five systems, with an LLM making the routing call in the middle. Failed records retry, then land in a dead-letter path instead of vanishing.",
+    tools: ["n8n", "Claude API", "Webhooks", "Google Sheets", "HubSpot", "Docker"],
+    repo: "https://github.com/abhinyaay/n8n-automation-hub",
+    live: null,
+    demo: {
+      src: "/demos/n8nhub.mp4",
+      poster: "/demos/n8nhub.webp",
+      caption: "Six records through five systems, then the payment provider goes down.",
+    },
+  },
+  {
+    no: "08",
     name: "AR Fitness Trainer",
     category: "Computer Vision",
     blurb:
@@ -269,7 +336,7 @@ export const projects = [
     live: null,
   },
   {
-    no: "05",
+    no: "09",
     name: "Restaurant POS",
     category: "Full Stack",
     blurb:
@@ -279,7 +346,7 @@ export const projects = [
     live: null,
   },
   {
-    no: "06",
+    no: "10",
     name: "Playback Speed",
     category: "Browser Extension",
     blurb:
@@ -289,6 +356,56 @@ export const projects = [
     live: null,
   },
 ];
+
+/**
+ * Merged pull requests in other people's projects. The page asks GitHub for the
+ * live list; `snapshot` (31 Dec 2026) is what shows until it answers.
+ */
+export const openSource = {
+  user: "abhinyaay",
+  since: "2026-01-01",
+  snapshot: {
+    total: 20,
+    projects: [
+      {
+        repo: "mxsm/rocketmq-rust",
+        count: 8,
+        latest: "Consolidate FileSegment and retire the public FileSegmentInner trait",
+        url: "https://github.com/mxsm/rocketmq-rust/pull/11795",
+      },
+      {
+        repo: "pipefy/ai-toolkit",
+        count: 7,
+        latest: "fix(sdk): raise a descriptive error on GraphQL request timeout",
+        url: "https://github.com/pipefy/ai-toolkit/pull/782",
+      },
+      {
+        repo: "MakazhanAlpamys/Soup",
+        count: 2,
+        latest: "fix(cli): name the file in gate-command errors and hint the [train] extra",
+        url: "https://github.com/MakazhanAlpamys/Soup/pull/1833",
+      },
+      {
+        repo: "anistark/feluda",
+        count: 1,
+        latest: "fix(licenses): recognise BSD-2/BSD-3 texts that never say BSD",
+        url: "https://github.com/anistark/feluda/pull/277",
+      },
+      {
+        repo: "felladrin/MiniSearch",
+        count: 1,
+        latest: "fix(history): gate clear-all history and its confirmation on all three tables",
+        url: "https://github.com/felladrin/MiniSearch/pull/2693",
+      },
+      {
+        repo: "goduni/unihttp",
+        count: 1,
+        latest: "fix: preserve Omitted singleton across copy, deepcopy and pickle",
+        url: "https://github.com/goduni/unihttp/pull/17",
+      },
+    ],
+  },
+};
 
 const devicon = (slug, variant = "original") =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${slug}/${slug}-${variant}.svg`;

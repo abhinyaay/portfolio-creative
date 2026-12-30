@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects, profile } from "../data/content";
 import { ArrowOut } from "./Icons";
+import Demo from "./Demo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,6 +59,8 @@ export default function Work() {
                   </a>
                 )}
               </div>
+
+              {p.demo && <Demo name={p.name} {...p.demo} />}
             </div>
 
             <a

@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile } from "../data/content";
+import CopyEmail from "./CopyEmail";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,6 +36,9 @@ export default function Footer() {
             <a href={`mailto:${profile.email}`}>Let&apos;s build it →</a>
           </h2>
           <p className="cta__sub r-up">Open to work · {profile.location}</p>
+          <div className="r-up">
+            <CopyEmail />
+          </div>
         </div>
 
         <div className="foot">
