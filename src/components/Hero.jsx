@@ -3,8 +3,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { profile } from "../data/content";
 
-// the Spline runtime only loads once the app shell is already interactive
-const SplineCharacter = lazy(() => import("./SplineCharacter"));
+// the 3D code only loads once the app shell is already interactive, and only
+// for the character that is actually in use
+const Character = lazy(() =>
+  profile.character === "robot" ? import("./SplineCharacter") : import("./MeCharacter")
+);
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,7 +95,7 @@ export default function Hero({ ready }) {
       <div className="stage">
         <div className="stage__inner">
           <Suspense fallback={null}>
-            <SplineCharacter />
+            <Character />
           </Suspense>
         </div>
       </div>

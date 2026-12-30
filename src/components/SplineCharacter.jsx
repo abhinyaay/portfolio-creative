@@ -15,10 +15,14 @@ import { profile } from "../data/content";
  * things the scene would otherwise let drift:
  *
  *   - the robot's root, so no baked looping translation walks him around
- *   - the CAMERA, which ships with mouse orbit controls enabled. Without
- *     this, moving the pointer swings the camera off the subject entirely
- *     (measured: Y position 6 → 446, Y rotation 0 → 1.12rad) and the robot
- *     simply vanishes from frame.
+ *   - the CAMERA's position, as a backstop
+ *
+ * The camera's real fix is switching off the orbit controls the scene ships
+ * with. They read a fast trackpad scroll (wheel events < 30ms apart) as "pan
+ * the camera", which moves the orbit target and turns the camera to face it.
+ * The lock can't undo that: it restores position, but not the target, so the
+ * robot ended up out of frame for good. Head tracking is a separate Spline
+ * event and doesn't go through these controls.
  *
  * To swap scenes: publish a new one in Spline, then change `splineScene` in
  * src/data/content.js. If the new scene's root object has a different name,
@@ -34,6 +38,10 @@ export default function SplineCharacter() {
 
   const onLoad = useCallback((app) => {
     if (import.meta.env.DEV) window.splineApp = app;
+
+    // stop scroll / drag / touch from steering the camera (see above)
+    const orbit = app.controls?.orbitControls;
+    if (orbit) orbit.enabled = false;
 
     // fade in — the scene pops in hard otherwise
     gsap.to(wrap.current, { opacity: 1, duration: 1.2, ease: "power2.out" });

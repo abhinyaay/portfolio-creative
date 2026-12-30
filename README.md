@@ -1,8 +1,8 @@
 # Abhinay Kumar — Portfolio
 
-Dark + amber portfolio with a liquid-glass cursor and a 3D Spline character
-whose head follows your cursor. Built with Vite + React, GSAP ScrollTrigger
-and Lenis smooth scroll.
+Dark + amber portfolio with a liquid-glass cursor and an illustrated 3D
+character of me whose head follows your cursor. Built with Vite + React,
+three.js, GSAP ScrollTrigger and Lenis smooth scroll.
 
 Live: _add your Vercel URL here once deployed_
 
@@ -22,7 +22,16 @@ Edit that one file to update the site.
 
 ## The 3D character
 
-The hero character is a Spline scene served from Spline's CDN:
+`character` in `src/data/content.js` picks who is in the hero:
+
+- `"me"` — modelled in code in [buildMe.js](src/three/buildMe.js), no model
+  files. Colours are in `look` in `content.js`; hair, beard, clothes and the
+  2D-drawn face are in `buildMe.js`. He waves on arrival and when clicked.
+- `"robot"` — the original Spline robot, described below.
+
+### The robot
+
+The robot is a Spline scene served from Spline's CDN:
 
 ```
 https://prod.spline.design/Ng3zv3sWjWqG3EvH/scene.splinecode
@@ -31,11 +40,12 @@ https://prod.spline.design/Ng3zv3sWjWqG3EvH/scene.splinecode
 To swap it, publish a new scene in Spline (Export → Code → React) and change
 `splineScene` in `src/data/content.js`.
 
-Two things are locked every frame in [SplineCharacter.jsx](src/components/SplineCharacter.jsx)
-so pointer input can't drag the robot off-frame:
+[SplineCharacter.jsx](src/components/SplineCharacter.jsx) keeps the robot in frame:
 
-- the robot root's position, so no baked animation walks him around
-- the camera's position and rotation, so mouse orbit can't swing it away
+- the scene's orbit controls are switched off, so a fast trackpad scroll, drag
+  or touch can't pan the camera away
+- the robot root and camera positions are re-applied every frame, so no baked
+  animation walks him around
 
 The scene's `Head` object is left free so the look-at-cursor still works.
 
