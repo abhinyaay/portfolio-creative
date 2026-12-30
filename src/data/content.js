@@ -11,20 +11,7 @@ export const profile = {
   location: "Agra, India",
   // TODO: drop your PDF at public/resume.pdf and this button starts working.
   resume: "/resume.pdf",
-  // Who stands in the hero: "me" (the illustrated character) or "robot".
-  character: "me",
-  // Colours of the illustrated character. His shape lives in src/three/buildMe.js.
-  look: {
-    skin: "#b9794f",
-    hair: "#1d1716",
-    eyes: "#4a2816",
-    shirt: "#6f4c3e",
-    trousers: "#26304a",
-    trouserCuffs: "#a9bac4",
-    thread: "#d3262e",
-    river: "#3fae9c",
-  },
-  // The robot — a scene published from Spline (Export → Code → React).
+  // The hero character — a scene published from Spline (Export → Code → React).
   // To change it: publish a new scene and paste its .splinecode URL here.
   splineScene: "https://prod.spline.design/Ng3zv3sWjWqG3EvH/scene.splinecode",
   roles: [
